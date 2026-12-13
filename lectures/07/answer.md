@@ -4,33 +4,165 @@
 
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 3 の plan の最後の行：
+- STEP 3 の plan の最後の行：Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
 ```text
+# aws_lambda_function.chat:
+resource "aws_lambda_function" "chat" {
+    architectures                  = [
+        "x86_64",
+    ]
+    arn                            = "arn:aws:lambda:us-east-1:XXXXXXXXXXXX:function:simplechat-chat"
+    code_sha256                    = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM="
+    code_signing_config_arn        = null
+    description                    = null
+    filename                       = "./.build/chat_lambda.zip"
+    function_name                  = "simplechat-chat"
+    handler                        = "index.lambda_handler"
+    id                             = "simplechat-chat"
+    image_uri                      = null
+    invoke_arn                     = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:XXXXXXXXXXXX:function:simplechat-chat/invocations"
+    kms_key_arn                    = null
+    last_modified                  = "2026-12-13T05:51:44.160+0000"
+    layers                         = []
+    memory_size                    = 128
+    package_type                   = "Zip"
+    publish                        = false
+    qualified_arn                  = "arn:aws:lambda:us-east-1:XXXXXXXXXXXX:function:simplechat-chat:$LATEST"
+    qualified_invoke_arn           = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:XXXXXXXXXXXX:function:simplechat-chat:$LATEST/invocations"
+    region                         = "us-east-1"
+    reserved_concurrent_executions = -1
+    response_streaming_invoke_arn  = "arn:aws:apigateway:us-east-1:lambda:path/2021-11-15/functions/arn:aws:lambda:us-east-1:XXXXXXXXXXXX:function:simplechat-chat/response-streaming-invocations"
+    role                           = "arn:aws:iam::XXXXXXXXXXXX:role/simplechat-chat-lambda-role"
+    runtime                        = "python3.14"
+    signing_job_arn                = null
+    signing_profile_version_arn    = null
+    skip_destroy                   = false
+    source_code_hash               = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM="
+    source_code_size               = 4171
+    source_kms_key_arn             = null
+    tags                           = {}
+    tags_all                       = {
+        "Environment" = "Dev"
+        "ManagedBy"   = "Terraform"
+        "Project"     = "simplechat"
+    }
+    timeout                        = 30
+    version                        = "$LATEST"
 
+    environment {
+        variables = {
+            "MODEL_ID"                = "us.amazon.nova-lite-v1:0"
+            "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::801829805030:role/simplechat-shared-bedrock"
+        }
+    }
+
+    ephemeral_storage {
+        size = 512
+    }
+
+    logging_config {
+        application_log_level = null
+        log_format            = "Text"
+        log_group             = "/aws/lambda/simplechat-chat"
+        system_log_level      = null
+    }
+
+    tracing_config {
+        mode = "PassThrough"
+    }
+}
+@shooh16rata-arch ➜ /workspaces/lecture-ai-engineering-2026/simplechat/terraform (lec07) $ terraform state show -no-color aws_lambda_function.chat \
+  | sed -E 's/890086820034/XXXXXXXXXXXX/g; s/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/you@example.com/g'
+# aws_lambda_function.chat:
+resource "aws_lambda_function" "chat" {
+    architectures                  = [
+        "x86_64",
+    ]
+    arn                            = "arn:aws:lambda:us-east-1:XXXXXXXXXXXX:function:simplechat-chat"
+    code_sha256                    = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM="
+    code_signing_config_arn        = null
+    description                    = null
+    filename                       = "./.build/chat_lambda.zip"
+    function_name                  = "simplechat-chat"
+    handler                        = "index.lambda_handler"
+    id                             = "simplechat-chat"
+    image_uri                      = null
+    invoke_arn                     = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:XXXXXXXXXXXX:function:simplechat-chat/invocations"
+    kms_key_arn                    = null
+    last_modified                  = "2026-12-13T05:51:44.160+0000"
+    layers                         = []
+    memory_size                    = 128
+    package_type                   = "Zip"
+    publish                        = false
+    qualified_arn                  = "arn:aws:lambda:us-east-1:XXXXXXXXXXXX:function:simplechat-chat:$LATEST"
+    qualified_invoke_arn           = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:XXXXXXXXXXXX:function:simplechat-chat:$LATEST/invocations"
+    region                         = "us-east-1"
+    reserved_concurrent_executions = -1
+    response_streaming_invoke_arn  = "arn:aws:apigateway:us-east-1:lambda:path/2021-11-15/functions/arn:aws:lambda:us-east-1:XXXXXXXXXXXX:function:simplechat-chat/response-streaming-invocations"
+    role                           = "arn:aws:iam::XXXXXXXXXXXX:role/simplechat-chat-lambda-role"
+    runtime                        = "python3.14"
+    signing_job_arn                = null
+    signing_profile_version_arn    = null
+    skip_destroy                   = false
+    source_code_hash               = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM="
+    source_code_size               = 4171
+    source_kms_key_arn             = null
+    tags                           = {}
+    tags_all                       = {
+        "Environment" = "Dev"
+        "ManagedBy"   = "Terraform"
+        "Project"     = "simplechat"
+    }
+    timeout                        = 30
+    version                        = "$LATEST"
+
+    environment {
+        variables = {
+            "MODEL_ID"                = "us.amazon.nova-lite-v1:0"
+            "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::801829805030:role/simplechat-shared-bedrock"
+        }
+    }
+
+    ephemeral_storage {
+        size = 512
+    }
+
+    logging_config {
+        application_log_level = null
+        log_format            = "Text"
+        log_group             = "/aws/lambda/simplechat-chat"
+        system_log_level      = null
+    }
+
+    tracing_config {
+        mode = "PassThrough"
+    }
+}
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
+- STEP 4 の apply の最後の行：Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+- STEP 4 の `cloudfront_distribution_id`：EWROTJTQTOW2L
 - STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
-```text
-
+```
+text
 ```
 
-- 気づき・疑問：
+- 気づき・疑問：ova Lite の確認で「Too many tokens per day」などのエラーが出て進めなかったが、STEP 2 に進んでも大丈夫だった。このことで相当な時間を浪費した。
 
 ## 宿題
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
-- どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
-- やったこと：
-- 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
-- AI ツールを使った箇所と、自分で確かめた範囲：
-- 気づき・疑問：
+- どこまで進んだか：基礎
+- やったこと：初回デプロイを完了・確認した。
+- 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：動作・公開範囲: メール送付された、simplechat: temporary password、に従いアクセス・ログインしチャット入力した。/公開範囲: 登録して事前作成した Cognito ユーザーのみがログイン可能であることを確認した。構成: フロントエンド： S3/認証： Amazon Cognito/バックエンド： API Gateway/AI モデル： Amazon Bedrock
+月賦試算:アクセス、利用がないのでコストはゼロ
+- AI ツールを使った箇所と、自分で確かめた範囲：バックエンドの Lambda 関数が、チャット画面から送信されたプロンプトを受け取り、共有 Bedrock ロールを引き受けて応答テキストを生成する部分。/範囲は、Lambda 関数（simplechat-chat）。
+- 気づき・疑問：登録アドレス以外のメールアドレスを使用して、simplechat: temporary passwordを利用してログインを試みたがログインできなかった。
 
 ### 実装 の記録
 
